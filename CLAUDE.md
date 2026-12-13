@@ -14,7 +14,10 @@
 - Every behaviour is a case file; vim's behaviour is checked by the nvim oracle. A deliberate
   difference from vim is tagged `oracle: skip` with its reason and listed in DESIGN §9.
 - Bug or behaviour change from use: a failing case file first, then the fix (DESIGN §8.4).
-- Golden and case files: `go test ./... -update` re-blesses; review the diff before committing.
+- Case files: `go test ./internal/engine -update` re-blesses `want:` from vid, and
+  `go test -count=1 ./... -bless` in `oracle/` (its own module; uncached, or nothing runs)
+  from nvim; review the diff before committing. Not `go test ./... -update`: packages
+  that run no case files don't define the flag and fail on it.
 - The owner dogfoods on pwsh 7 / Windows Terminal / Zellij daily; ergonomics decided by use
   beat theory. Default keys avoid Zellij/tmux/Windows Terminal defaults (DESIGN §13).
 - Sibling projects: jqv (`../jqv`, first host; its `internal/editor` is the seam, jqv Q-051)

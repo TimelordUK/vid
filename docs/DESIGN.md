@@ -376,7 +376,8 @@ mode:  normal
   answers written from memory, one of them nvim's `nostartofline`.
 - Tags: `# oracle: skip — why` for cases where vid deliberately differs from vim (all of
   them listed in §9), `# psreadline` for cases that pin a PSReadLine behaviour.
-- `go test ./... -update` re-blesses `want:` lines from the engine; review the diff before
+- `go test ./internal/engine -update` re-blesses `want:` lines from the engine (only
+  packages that run case files define `-update`, so not `./...`); review the diff before
   committing, as in jqv.
 - **The spec may run ahead of the engine** (agreed 2026-11-22): the engine runner reports a
   case whose keys vid does not handle yet as skipped (unsupported), not failed, and prints
