@@ -8,7 +8,8 @@ text:  ‸a b c d e f g
 keys:  2dw3.
 want:  ‸f g
 
-# u undoes an insert session as one step, cursor back where it began
+# u undoes an insert session as one step, cursor back where it was before the insert
+# (nvim 0.13; 0.12 left it where the insert began)
 text:  foo ‸bar
 keys:  iX<Esc>aYZ<Esc>u
-want:  foo X‸bar
+want:  foo ‸Xbar

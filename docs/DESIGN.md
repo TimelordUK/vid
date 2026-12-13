@@ -393,7 +393,7 @@ fails the test with both results. Without nvim the oracle tests skip; CI install
 
 **Agreed (2026-11-21):**
 
-- **"vim's behaviour" means nvim's defaults** (0.12 on the owner's machine), as `--clean`
+- **"vim's behaviour" means nvim's defaults** (0.13 on the owner's machine), as `--clean`
   gives them: `Y` is `y$`, `nostartofline`, `nojoinspaces`, and so on. vid follows those.
 - **One `nvim --embed --clean` per test run**, driven over msgpack-RPC, buffer reset between
   cases; not a process per case. It lives in its own module (`oracle`) so the core's
@@ -458,8 +458,11 @@ Built 2026-11-22 (Q-006):
 
 - `go test` runs in both modules: the root and `oracle`, which `./...` from the root does
   not reach.
-- **nvim is pinned** (`rhysd/action-setup-vim`, v0.12.6): the reference is nvim's
+- **nvim is pinned** (`rhysd/action-setup-vim`, v0.13.0): the reference is nvim's
   defaults, so a new nvim is a deliberate bump with a re-bless, never a surprise.
+  **Agreed (2026-12-13):** vid follows the latest nvim within reason (bumped to 0.13.0,
+  which moved the cursor after undoing an insert). Once the engine is built out, the pin
+  may be held at one release rather than chasing each one.
 - **CI cannot skip the oracle**: `VID_REQUIRE_NVIM` (`test.ps1 -RequireNvim`) turns
   "nvim not on PATH" from a skip into a failure. Locally it still skips.
 - `.gitattributes` keeps LF everywhere, so a bless on Windows doesn't rewrite every line.
