@@ -206,7 +206,7 @@ func (p *parser) line(s string) error {
 			p.block, p.blockLines, p.blockLine = field, nil, p.n
 			return nil
 		}
-		return p.setBuf(field, unescape(val))
+		return p.setBuf(field, Unescape(val))
 	case "keys":
 		if val == "" {
 			return p.errf("keys: is empty")
@@ -238,7 +238,7 @@ func (p *parser) closeBlock() error {
 		lines = lines[:len(lines)-1]
 	}
 	for i := range lines {
-		lines[i] = unescape(lines[i])
+		lines[i] = Unescape(lines[i])
 	}
 	field := p.block
 	p.block, p.blockLines = "", nil
@@ -316,9 +316,10 @@ func parseReg(s string) (Reg, error) {
 		}
 		content = string(r[4:])
 	}
-	return Reg{Name: r[0], Type: byte(t), Text: unescape(content)}, nil
+	return Reg{Name: r[0], Type: byte(t), Text: Unescape(content)}, nil
 }
 
 var unescaper = strings.NewReplacer("␠", " ", "⇥", "\t", "␤", "\n")
 
-func unescape(s string) string { return unescaper.Replace(s) }
+// Unescape turns a case file's ␠ ⇥ ␤ back into a space, a tab and a newline.
+func Unescape(s string) string { return unescaper.Replace(s) }

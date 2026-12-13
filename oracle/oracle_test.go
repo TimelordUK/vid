@@ -5,6 +5,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -77,37 +78,17 @@ func check(t *testing.T, c *vidtest.Case, got *Result) {
 	if got.Err != "" {
 		t.Errorf("%s: nvim raised: %s", c.Where(), got.Err)
 	}
-	if !c.HasWant {
-		t.Errorf("%s: no want:; nvim gives: %s  (go test -bless writes it)", c.Where(), vidtest.ShowBuf(got.Buf))
-	} else if got.Buf != c.Want {
-		t.Errorf("%s: %s\nkeys:  %s\nwant:  %s\nnvim:  %s", c.Where(), c.Name(), c.Keys,
-			vidtest.ShowBuf(c.Want), vidtest.ShowBuf(got.Buf))
-	}
-	if got.Mode != c.ExpectedMode() {
-		t.Errorf("%s: mode: want %s, nvim is in %s", c.Where(), c.ExpectedMode(), got.Mode)
-	}
-	for _, want := range c.Regs {
-		if g := got.Regs[want.Name]; g != want {
-			t.Errorf("%s: reg: want %s, nvim has %s", c.Where(), vidtest.FormatReg(want), vidtest.FormatReg(g))
-		}
+	if d := vidtest.Diff(c, result(got), "nvim"); d != nil {
+		t.Errorf("%s: %s\nkeys:  %s\n%s  (go test -bless writes nvim's answer)", c.Where(), c.Name(), c.Keys,
+			strings.Join(d, "\n"))
 	}
 }
 
 // blessCase writes nvim's answer into the case and says whether anything changed.
-func blessCase(c *vidtest.Case, got *Result) bool {
-	changed := !c.HasWant || c.Want != got.Buf || c.ExpectedMode() != got.Mode
-	c.Want, c.HasWant = got.Buf, true
-	c.Mode = got.Mode
-	if c.Mode == "normal" {
-		c.Mode = ""
-	}
-	for i, r := range c.Regs {
-		if g := got.Regs[r.Name]; g != r {
-			c.Regs[i] = g
-			changed = true
-		}
-	}
-	return changed
+func blessCase(c *vidtest.Case, got *Result) bool { return vidtest.Bless(c, result(got)) }
+
+func result(r *Result) *vidtest.Result {
+	return &vidtest.Result{Buf: r.Buf, Mode: r.Mode, Regs: r.Regs}
 }
 
 // startNvim starts nvim for a test, closed when it ends; skips without nvim unless

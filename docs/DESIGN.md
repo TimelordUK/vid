@@ -308,8 +308,9 @@ A host as thin as it can be, for testing and for feel. Like hit's `--print` and 
 ```
 vid                                    # interactive, inline, line profile, PSReadLine keymap
 vid --profile buffer --keymap vim file.txt   # a file's text as a buffer; nothing is saved unless :w is wired
-vid run --text 'foo |bar baz' --keys 'dw'     # prints the final state: text, cursor, mode, registers
-vid run --case testdata/cases/word.txt        # runs case files, as the tests do
+vid run --text 'foo ‸bar baz' --keys 'dw'     # prints the final state as a case file, ready to paste into the spec
+vid run --text 'a | ^b' --mark '^' --keys w   # another cursor marker, where ‸ is awkward to type
+vid run --case 'testdata/cases/*.txt'         # runs case files, as the tests do
 vid keys                               # print each key as the terminal sends it and what it's bound to (jqv's --show-keys)
 vid bindings --keymap psreadline       # the keymap as a table: the parity matrix comes from this
 vid oracle 'dw' 'foo |bar baz'         # run the same through nvim headless and diff (when nvim is on PATH)
@@ -530,6 +531,10 @@ runtime so the "no cgo" rule holds. See [RESEARCH.md](RESEARCH.md) §1.
    `jqsyntax`, syntax text objects and incremental selection, then tree-sitter.
 8. **The pwsh line host** (§16): `vid serve`, the pwsh module, a pwsh lexer for colour,
    the multi-line feel tried and then agreed.
+
+**Step 1 done (2026-12-13):** `text`, `key`, `motion`, the case-file runner and `vid run`
+over `internal/engine`, a normal-mode engine of counts and motions. The engine stays
+internal until step 2 settles the public `Editor` (C-003), after the spikes below.
 
 **Agreed (2026-11-22):** the mechanics come first: steps 1 and 2 before the step-0 spikes
 for keys (Q-004) and the pwsh line host (H-012). Since text, keys and motions don't depend

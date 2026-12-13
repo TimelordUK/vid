@@ -59,7 +59,7 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 
 | ID | What | Step | Status |
 |---|---|---|---|
-| H-001 | `cmd/vid run`: text, keys, print the final state; runs case files (DESIGN §7) | 1 | planned |
+| H-001 | `cmd/vid run`: text, keys, print the final state; runs case files (DESIGN §7). Built 2026-12-13: prints the result as a case file to paste into the spec, `--mark` for another cursor marker (jq's `\|`), `--case GLOB` runs case files with the tests' tally; drives `internal/engine`, step 1's normal-mode engine (counts, motions, pending keys) until the public Editor (C-003) | 1 | done |
 | H-002 | `cmd/vid` interactive smoke host: buffer, mode, pending command, registers, event log | 5 | planned |
 | H-003 | `vid keys` (what the terminal sends and what it's bound to) and `vid bindings` (the keymap as a table) | 5 | planned |
 | H-004 | `adapt/teav1`: Bubble Tea v1 keys to `key.Key`, an Editor as a `tea.Model` | 5 | planned |
@@ -93,7 +93,7 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 
 | ID | What | Step | Status |
 |---|---|---|---|
-| Q-001 | Case-file format and runner (`vidtest`), `-update` to re-bless (DESIGN §8.1). Format, parser, canonical writer done 2026-11-21; the engine runner waits for an engine, and reports cases with keys vid does not handle yet as skipped (agreed 2026-11-22) | 0 | doing |
+| Q-001 | Case-file format and runner (`vidtest`), `-update` to re-bless (DESIGN §8.1). Format, parser, canonical writer done 2026-11-21. Engine runner done 2026-12-13: `vidtest.RunFiles`, `Run`, `Diff`, `Bless`, shared with the oracle; unsupported cases skipped and counted (agreed 2026-11-22); `-update` registered by vidtest, so it works in packages that run case files (`go test ./internal/engine -update`) | 0 | done |
 | Q-002 | nvim oracle over the case files: one `nvim --embed --clean` per run over msgpack-RPC, in its own module; nvim's defaults are the reference; skips without nvim, CI installs it (DESIGN §8.2). Built 2026-11-21 with `-bless`; in CI with Q-006 | 0 | doing |
 | Q-003 | Engine fuzz: no panics, valid cursor, undo/redo and dot-repeat properties | 2 | planned |
 | Q-004 | Key spike: every key Bubble Tea v1 sends on Windows Terminal and Zellij parses, and what esc costs | 0 | planned |

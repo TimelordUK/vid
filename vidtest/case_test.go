@@ -96,7 +96,7 @@ func TestEscapes(t *testing.T) {
 		if got := escapeEnds(tc.in); got != tc.want {
 			t.Errorf("escapeEnds(%q) = %q, want %q", tc.in, got, tc.want)
 		}
-		if got := unescape(escapeEnds(tc.in)); got != tc.in {
+		if got := Unescape(escapeEnds(tc.in)); got != tc.in {
 			t.Errorf("round trip %q gave %q", tc.in, got)
 		}
 	}

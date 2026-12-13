@@ -11,7 +11,7 @@ keys and draws the result.
 
 First host: [jqv](https://github.com/TimelordUK/jqv)'s REPL and, later, its code pane.
 
-**Status:** early. Built so far: the case-file format with the nvim oracle, `text` (the buffer), `key` (keys and vim notation) and `motion` (the normal-mode motions). No engine yet.
+**Status:** early. Built so far: the case-file format with the nvim oracle, `text` (the buffer), `key` (keys and vim notation), `motion` (the normal-mode motions), and `vid run` over a normal-mode engine of counts and motions (step 1 of DESIGN §11). Operators, insert mode and the public `Editor` API come in step 2.
 
 - [docs/DESIGN.md](docs/DESIGN.md): why, scope and non-goals, architecture, API sketch,
   testing, order of work
