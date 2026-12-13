@@ -46,5 +46,5 @@ jobs:
           Add-Content $env:GITHUB_PATH $bin
           & (Join-Path $bin 'nvim.exe') --version
 
-      - name: gofmt, vet, test, oracle, fuzz (10s per target)
-        run: ./scripts/test.ps1 -Fuzz 10 -RequireNvim
+      - name: gofmt, vet, test, oracle, fuzz (200k inputs per target)
+        run: ./scripts/test.ps1 -Fuzz 200 -RequireNvim

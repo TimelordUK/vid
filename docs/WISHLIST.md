@@ -104,4 +104,4 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 | Q-009 | Extension isolation: core cases with no extensions installed, a second run with all of them; each extension's own cases with only itself (DESIGN §14.4) | 4 | planned |
 | Q-010 | A fresh nvim for a case that tags itself so (`.` with nothing to repeat, the `.` register), which the shared nvim cannot reset (DESIGN §8.2) | — | idea |
 | Q-011 | Differential fuzz against nvim: random key strings over random texts through vid and nvim side by side; a disagreement is written out as a case file to judge (spec or bug) | 2 | idea |
-| Q-012 | Go's fuzzer on the Windows runner sometimes ends a timed run with `context deadline exceeded` (no failing input written; FuzzApply 2026-12-13, green on re-run). If it recurs, run fuzz targets by exec count (`-fuzztime Nx`) on Windows | — | idea |
+| Q-012 | Go's fuzzer sometimes ends a timed run with `context deadline exceeded`, no failing input written: FuzzApply on Windows and FuzzParse on Linux, both 2026-12-13. Done the same day: `test.ps1 -Fuzz` counts thousands of inputs per target (`-fuzztime Nx`), which sets no deadline | 1 | done |
