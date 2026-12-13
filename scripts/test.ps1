@@ -19,7 +19,9 @@ try {
             go vet ./...
             if ($LASTEXITCODE) { throw "go vet failed in $mod" }
             if ($mod -eq 'oracle' -and $RequireNvim) { $env:VID_REQUIRE_NVIM = '1' }
-            go test ./...
+            # The oracle reads ../testdata/cases, outside its module, where Go's test
+            # cache does not look: an edited case file would pass as "(cached)".
+            if ($mod -eq 'oracle') { go test -count=1 ./... } else { go test ./... }
             if ($LASTEXITCODE) { throw "go test failed in $mod" }
         } finally {
             Remove-Item Env:VID_REQUIRE_NVIM -ErrorAction Ignore
@@ -32,7 +34,8 @@ try {
         $targets = @(
             @('./text', 'FuzzApply'),
             @('./text', 'FuzzGraphemes'),
-            @('./key', 'FuzzParse')
+            @('./key', 'FuzzParse'),
+            @('./motion', 'FuzzMotions')
         )
         foreach ($t in $targets) {
             go test $t[0] -run '^$' -fuzz "^$($t[1])$" -fuzztime "$($Fuzz)s"

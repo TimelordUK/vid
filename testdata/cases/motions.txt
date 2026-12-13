@@ -1,0 +1,247 @@
+# h moves one character left
+text:  foo b‸ar
+keys:  h
+want:  foo ‸bar
+
+# h at the start of a line fails and stays
+text:  ‸foo
+keys:  h
+want:  ‸foo
+
+# a count past the start of the line stops at column 0
+text:  fo‸o
+keys:  5h
+want:  ‸foo
+
+# h does not wrap to the line above
+text:
+    foo
+    ‸bar
+keys:  h
+want:
+    foo
+    ‸bar
+
+# <Left> is h
+text:  fo‸o
+keys:  <Left>
+want:  f‸oo
+
+# l moves one character right
+text:  ‸foo
+keys:  l
+want:  f‸oo
+
+# l on the last character fails and stays: the cursor never rests on the newline
+text:  fo‸o
+keys:  l
+want:  fo‸o
+
+# a count past the end of the line stops on the last character
+text:  f‸oo bar
+keys:  10l
+want:  foo ba‸r
+
+# l does not wrap to the next line
+text:
+    fo‸o
+    bar
+keys:  l
+want:
+    fo‸o
+    bar
+
+# <Right> is l
+text:  ‸foo
+keys:  <Right>
+want:  f‸oo
+
+# l steps over a base letter and its combining accent as one
+text:  ‸éx
+keys:  l
+want:  é‸x
+
+# l steps over a ZWJ emoji sequence as one
+text:  ‸a👩‍👩‍👧b
+keys:  2l
+want:  a👩‍👩‍👧‸b
+
+# l steps over a wide character as one
+text:  ‸中文x
+keys:  l
+want:  中‸文x
+
+# <Space> wraps to the start of the next line (whichwrap=b,s)
+text:
+    fo‸o
+    bar
+keys:  <Space>
+want:
+    foo
+    ‸bar
+
+# <Space> stops on an empty line
+text:
+    a‸b
+    
+    cd
+keys:  <Space>
+want:
+    ab
+    ‸
+    cd
+
+# a count on <Space> carries on across lines
+text:
+    a‸b
+    
+    cd
+keys:  3<Space>
+want:
+    ab
+    
+    c‸d
+
+# <BS> wraps to the last character of the line above
+text:
+    foo
+    ‸bar
+keys:  <BS>
+want:
+    fo‸o
+    bar
+
+# <BS> at the very start fails and stays
+text:  ‸foo
+keys:  <BS>
+want:  ‸foo
+
+# 0 goes to column 0
+text:  ␠␠foo b‸ar
+keys:  0
+want:  ‸  foo bar
+
+# <Home> is 0
+text:  ␠␠foo b‸ar
+keys:  <Home>
+want:  ‸  foo bar
+
+# ^ goes to the first non-blank
+text:  ␠␠foo b‸ar
+keys:  ^
+want:  ␠␠‸foo bar
+
+# ^ moves forward when the cursor is in the leading blanks
+text:  ‸  foo
+keys:  ^
+want:  ␠␠‸foo
+
+# ^ ignores a count
+text:  ␠␠foo b‸ar
+keys:  3^
+want:  ␠␠‸foo bar
+
+# ^ on a line of blanks goes to the last blank
+text:  ‸␠␠␠
+keys:  ^
+want:  ␠␠‸␠
+
+# ^ skips tabs too
+text:  ⇥ f‸oo
+keys:  ^
+want:  ⇥ ‸foo
+
+# $ goes to the last character
+text:  f‸oo bar
+keys:  $
+want:  foo ba‸r
+
+# <End> is $
+text:  f‸oo bar
+keys:  <End>
+want:  foo ba‸r
+
+# 2$ goes to the end of the next line
+text:
+    f‸oo
+    bar baz
+    qux
+keys:  2$
+want:
+    foo
+    bar ba‸z
+    qux
+
+# a count on $ past the last line stops at the last line
+text:
+    f‸oo
+    bar
+keys:  5$
+want:
+    foo
+    ba‸r
+
+# 2$ on the last line fails and does not move
+text:  f‸oo bar
+keys:  2$
+want:  f‸oo bar
+
+# $ on an empty line stays
+text:
+    foo
+    ‸
+    bar
+keys:  $
+want:
+    foo
+    ‸
+    bar
+
+# _ goes to the first non-blank of the line
+text:  ␠␠foo b‸ar
+keys:  _
+want:  ␠␠‸foo bar
+
+# 2_ goes to the first non-blank of the next line
+text:
+    fo‸o
+    ␠␠bar
+keys:  2_
+want:
+    foo
+    ␠␠‸bar
+
+# | goes to a screen column, counted from 1
+text:  ‸foo bar
+keys:  5|
+want:  foo ‸bar
+
+# | with no count is column 1
+text:  fo‸o
+keys:  |
+want:  ‸foo
+
+# | past the end of the line stops on the last character
+text:  ‸foo
+keys:  10|
+want:  fo‸o
+
+# | counts a tab as the columns it covers
+text:  ‸a⇥bc
+keys:  4|
+want:  a‸⇥bc
+
+# | counts past a tab to the character after it
+text:  ‸a⇥bc
+keys:  10|
+want:  a⇥b‸c
+
+# | counts a wide character as two columns
+text:  ‸中文x
+keys:  3|
+want:  中‸文x
+
+# ^ does not count a space carrying a combining mark as a blank
+text:  ‸ ۖxy
+keys:  $^
+want:  ‸ ۖxy

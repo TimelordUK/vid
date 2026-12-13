@@ -33,7 +33,7 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 | ID | What | Step | Status |
 |---|---|---|---|
 | V-001 | `key`: keys and vim notation, parse and format, round-trip fuzzed. Built 2026-12-13: normalised as nvim does, `Format` equal to nvim's `keytrans()` (oracle, about 1,600 notations), strict on unknown `<...>` (DESIGN §13.1) | 1 | done |
-| V-002 | Motions: `h l w b e ge W B E gE 0 ^ _ $ \| f F t T ; , %` and ctrl+] | 1 | planned |
+| V-002 | Motions: `h l w b e ge W B E gE 0 ^ _ $ \| f F t T ; , %` and ctrl+]. Built 2026-12-13: package `motion`, pure functions giving a `Target` (position, kind, fail); also `<Space>` `<BS>` (whichwrap) and the arrow, Home and End keys; 116 case files agreed with nvim and fuzzed. ctrl+] is `%` in the PSReadLine keymap (V-008); `{count}%` comes with `gg G` (V-005); operator-pending variants (`cw`, `dw` at the end of a line) with V-003 | 1 | done |
 | V-003 | Operators `d c y` with any motion, counts on both sides; `x X s S D C Y p P r R ~ J i a I A` | 2 | planned |
 | V-004 | Insert mode with the shell's keys (ctrl+w, ctrl+u, ctrl+h, ctrl+delete, ctrl+arrows) | 2 | planned |
 | V-005 | Lines: `j k + - gg G o O`, linewise operators | 3 | planned |

@@ -160,7 +160,7 @@ them; internals stay in `internal/`.
 |---|---|---|
 | `text` | `Buffer`: the text, positions, line index, `Edit{From, To, Text}`; grapheme and display-width helpers | stdlib, `rivo/uniseg` |
 | `key` | `Key` (rune or named key + modifiers), vim notation (`<Esc>`, `<C-w>`, `d2w`) parse and format | stdlib |
-| `motion` | Motions as pure functions: `(text, pos, count, opts) → Range` (`w`, `e`, `f`, `%`, `gg`…) | `text` |
+| `motion` | Motions as pure functions: `(text, pos, count, opts) → Target` (`w`, `e`, `f`, `%`, `gg`…): the new cursor, the kind (exclusive, inclusive, linewise) and whether vim would beep; the engine makes the operator's range | `text` |
 | `textobj` | Text objects: `iw`, `aw`, `i"`, `a(`…, and syntax-backed ones | `text`, `syntax` |
 | `syntax` | `Tree` and `Node` interfaces: kinds and spans, nothing language-specific | `text` |
 | `keymap` | Tables per mode; the default maps (`PSReadLine`, `ZshViMode`, `Vim`); host actions | `key` |
@@ -407,6 +407,11 @@ fails the test with both results. Without nvim the oracle tests skip; CI install
   search, the last `f`/`t`, the jumplist. Not reset: what `.` repeats and the `.`
   register. A case that needs those untouched would need a fresh nvim (Q-010).
 - **The owner's own config and plugins never matter**: the oracle always starts clean.
+  `--clean` still loads nvim's bundled plugins, so the reference includes matchit's `%`
+  (found 2026-12-13): with no filetype it pairs brackets plainly, quotes and
+  backslashes included.
+- **The oracle always runs uncached** (`go test -count=1`): it reads
+  `testdata/cases` from outside its own module, where Go's test cache does not look.
 - **Extensions are checked against the plugin they come from** (§14.3): the case file names
   a plugin pinned at a commit, and the oracle loads that one plugin through a tiny init file,
   nothing else.
@@ -475,6 +480,7 @@ Every one is tagged in its case file (`oracle: skip`), with the reason:
 - Enter in the line profile accepts.
 - `v` / `vv` (§6.3).
 - Enter, `o` and the pwsh line host's multi-line rules (§16.3), once agreed.
+- `%` pairs brackets only. nvim's `%` is its default matchit plugin (loaded under `--clean`), which also pairs `/* */` and `#if #else #endif`: C, which means nothing in jq or pwsh (V-002, `match.txt`).
 - *(to be grown, never silently)*
 
 Behaviour where vid matches nvim but not classic vim (`Y`) is not a difference: nvim is

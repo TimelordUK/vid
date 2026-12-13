@@ -1,0 +1,98 @@
+# f goes to the next occurrence of a character
+text:  ‸foo bar
+keys:  fb
+want:  foo ‸bar
+
+# a count on f finds the nth occurrence
+text:  ‸a,b,c
+keys:  2f,
+want:  a,b‸,c
+
+# f that finds nothing fails and stays
+text:  ‸foo
+keys:  fx
+want:  ‸foo
+
+# f with a count past the last occurrence fails and stays
+text:  ‸a,b
+keys:  3f,
+want:  ‸a,b
+
+# F searches backwards
+text:  foo ba‸r
+keys:  Fo
+want:  fo‸o bar
+
+# t stops before the character
+text:  ‸foo bar
+keys:  tb
+want:  foo‸ bar
+
+# T stops after the character
+text:  foo ba‸r
+keys:  To
+want:  foo‸ bar
+
+# t with the character right after the cursor does not move
+text:  ‸ab
+keys:  tb
+want:  ‸ab
+
+# ; repeats the last f
+text:  ‸a,b,c
+keys:  f,;
+want:  a,b‸,c
+
+# , repeats the last f the other way
+text:  ‸a,b,c
+keys:  f,;,
+want:  a‸,b,c
+
+# ; after t skips the match right in front of the cursor (cpo has no ;)
+text:  ‸a,b,c
+keys:  t,;
+want:  a,‸b,c
+
+# , after t skips the adjacent match, then finds none
+text:  ‸a,b,c
+keys:  2t,,
+want:  a,‸b,c
+
+# a count on ;
+text:  ‸a,b,c,d
+keys:  f,2;
+want:  a,b,c‸,d
+
+# ; repeats F backwards, , forwards
+text:  a,b,c,‸d
+keys:  F,;,
+want:  a,b,c‸,d
+
+# f does not search past the end of the line
+text:
+    ‸foo
+    bar
+keys:  fb
+want:
+    ‸foo
+    bar
+
+# f finds a character after a multibyte one
+text:  ‸aéb
+keys:  fb
+want:  aé‸b
+
+# f finds an ideograph
+text:  ‸a中文b
+keys:  f文
+want:  a中‸文b
+
+# t before a wide character stops on the one before it
+text:  ‸ab中文
+keys:  t中
+want:  a‸b中文
+
+# f with a space
+text:  ‸foo bar
+keys:  f<Space>
+want:  foo‸ bar

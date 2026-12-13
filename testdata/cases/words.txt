@@ -1,0 +1,255 @@
+# w goes to the start of the next word
+text:  ‸foo bar
+keys:  w
+want:  foo ‸bar
+
+# w stops at punctuation: a run of it is a word of its own
+text:  ‸foo.bar
+keys:  w
+want:  foo‸.bar
+
+# w from punctuation goes to the next letters
+text:  foo‸...bar
+keys:  w
+want:  foo...‸bar
+
+# W treats everything but blanks as the WORD
+text:  ‸foo.bar baz
+keys:  W
+want:  foo.bar ‸baz
+
+# w goes on to the next line
+text:
+    fo‸o
+    ␠␠bar
+keys:  w
+want:
+    foo
+    ␠␠‸bar
+
+# w stops on an empty line
+text:
+    f‸oo
+    
+    bar
+keys:  w
+want:
+    foo
+    ‸
+    bar
+
+# w in the last word goes to the last character
+text:  foo b‸ar
+keys:  w
+want:  foo ba‸r
+
+# w on the last character fails and stays
+text:  foo ba‸r
+keys:  w
+want:  foo ba‸r
+
+# a count on w
+text:  ‸a b c d
+keys:  3w
+want:  a b c ‸d
+
+# a count on w past the end stops on the last character
+text:  ‸a b c
+keys:  9w
+want:  a b ‸c
+
+# w with blanks at the end of the text stops on the last blank
+text:  f‸oo␠␠␠
+keys:  w
+want:  foo  ‸␠
+
+# w from blanks goes to the next word
+text:  foo‸   bar
+keys:  w
+want:  foo   ‸bar
+
+# letters, digits and _ are one word
+text:  ‸foo_bar1 x
+keys:  w
+want:  foo_bar1 ‸x
+
+# accented letters are word characters
+text:  ‸café bar
+keys:  w
+want:  café ‸bar
+
+# an accent written as a combining mark stays in its word
+text:  ‸café bar
+keys:  w
+want:  café ‸bar
+
+# ideographs are a word class of their own
+text:  ‸abc中文def
+keys:  w
+want:  abc‸中文def
+
+# w leaves a run of ideographs
+text:  abc‸中文def
+keys:  w
+want:  abc中文‸def
+
+# an emoji is a word class of its own
+text:  ‸ab🙂cd
+keys:  w
+want:  ab‸🙂cd
+
+# W runs over ideographs and emoji alike
+text:  ‸ab中文🙂cd ef
+keys:  W
+want:  ab中文🙂cd ‸ef
+
+# b goes to the start of the word
+text:  foo ba‸r
+keys:  b
+want:  foo ‸bar
+
+# b from the start of a word goes to the previous word
+text:  foo ‸bar
+keys:  b
+want:  ‸foo bar
+
+# b stops at the start of letters after punctuation
+text:  foo.ba‸r
+keys:  b
+want:  foo.‸bar
+
+# 2b counts the punctuation as a word
+text:  foo.ba‸r
+keys:  2b
+want:  foo‸.bar
+
+# B treats punctuation as part of the WORD
+text:  foo.bar b‸az
+keys:  2B
+want:  ‸foo.bar baz
+
+# b goes back to the line above
+text:
+    foo
+    ␠␠‸bar
+keys:  b
+want:
+    ‸foo
+    ␠␠bar
+
+# b stops on an empty line
+text:
+    foo
+    
+    ‸bar
+keys:  b
+want:
+    foo
+    ‸
+    bar
+
+# b at the start of the text fails and stays
+text:  ‸foo
+keys:  b
+want:  ‸foo
+
+# b over leading blanks stops at column 0
+text:  ␠␠␠‸foo
+keys:  b
+want:  ‸   foo
+
+# e goes to the end of the word
+text:  ‸foo bar
+keys:  e
+want:  fo‸o bar
+
+# e at the end of a word goes to the end of the next
+text:  fo‸o bar
+keys:  e
+want:  foo ba‸r
+
+# e stops at the end of letters before punctuation
+text:  ‸foo.bar
+keys:  e
+want:  fo‸o.bar
+
+# e from the end of letters goes to the punctuation
+text:  fo‸o.bar
+keys:  e
+want:  foo‸.bar
+
+# E treats punctuation as part of the WORD
+text:  ‸foo.bar baz
+keys:  E
+want:  foo.ba‸r baz
+
+# e skips empty lines
+text:
+    fo‸o
+    
+    bar
+keys:  e
+want:
+    foo
+    
+    ba‸r
+
+# e on the last character fails and stays
+text:  foo ba‸r
+keys:  e
+want:  foo ba‸r
+
+# e with only blanks after it ends on the last blank
+text:  fo‸o␠␠␠
+keys:  e
+want:  foo  ‸␠
+
+# a count on e
+text:  ‸a bc de
+keys:  2e
+want:  a bc d‸e
+
+# ge goes to the end of the previous word
+text:  foo ba‸r
+keys:  ge
+want:  fo‸o bar
+
+# ge counts punctuation as a word
+text:  foo.ba‸r
+keys:  ge
+want:  foo‸.bar
+
+# gE treats punctuation as part of the WORD
+text:  foo.bar ba‸z
+keys:  gE
+want:  foo.ba‸r baz
+
+# ge goes back to the line above
+text:
+    foo
+    ␠␠b‸ar
+keys:  ge
+want:
+    fo‸o
+    ␠␠bar
+
+# ge stops on an empty line
+text:
+    foo
+    
+    b‸ar
+keys:  ge
+want:
+    foo
+    ‸
+    bar
+
+# ge in the first word goes to column 0
+text:  f‸oo
+keys:  ge
+want:  ‸foo
+
+# a count on ge
+text:  a bc d‸e
+keys:  2ge
+want:  ‸a bc de

@@ -1,0 +1,72 @@
+# % on an open paren goes to its close
+text:  ‸(a (b) c)
+keys:  %
+want:  (a (b) c‸)
+
+# % on a close paren goes back to its open
+text:  (a (b) c‸)
+keys:  %
+want:  ‸(a (b) c)
+
+# % before any bracket uses the first bracket after the cursor on the line
+text:  ‸if (x) y
+keys:  %
+want:  if (x‸) y
+
+# % matches each kind of bracket
+text:  ‸{[()]}
+keys:  %
+want:  {[()]‸}
+
+# % from inside brackets uses the next bracket, a close one here
+text:  (a ‸b c)
+keys:  %
+want:  ‸(a b c)
+
+# % matches across lines
+text:
+    f‸oo {
+    ␠␠bar
+    }
+keys:  %
+want:
+    foo {
+    ␠␠bar
+    ‸}
+
+# % with no bracket after the cursor fails and stays
+text:  (foo) ‸bar
+keys:  %
+want:  (foo) ‸bar
+
+# % on an unmatched bracket fails and stays
+text:  ‸(foo
+keys:  %
+want:  ‸(foo
+
+# % counts a paren inside double quotes like any other
+text:  ‸(a ")" b)
+keys:  %
+want:  (a "‸)" b)
+
+# % inside double quotes matches inside them
+text:  x "‸(a)" y
+keys:  %
+want:  x "(a‸)" y
+
+# % counts a paren inside single quotes like any other
+text:  ‸(a ')' b)
+keys:  %
+want:  (a '‸)' b)
+
+# % counts a backslashed paren like any other, so here the first has no match
+text:  ‸( \( )
+keys:  %
+want:  ‸( \( )
+
+# % on /* goes to the next bracket, not to */ as vim does: C comments mean nothing
+# in jq or pwsh
+# oracle: skip nvim's % (matchit, which --clean loads) also pairs /* */ and #if #else #endif; vid pairs brackets only
+text:  ‸/* (a) */
+keys:  %
+want:  /* (a‸) */
