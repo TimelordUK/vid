@@ -546,6 +546,29 @@ mode no ctrl+b, ctrl+p/ctrl+n (Zellij modes; PSReadLine's vi insert mode doesn't
 either), alt+f, alt+arrows; ctrl+s (Zellij scroll) left alone. Normal mode is mostly plain
 letters and is safe. `vid keys` shows what actually arrives, before anyone argues.
 
+### 13.1 Key values and notation (built 2026-12-13, V-001; proposal until agreed)
+
+- A `key.Key` is a character (`Rune`) or a named key (`Name`) with modifiers (Shift, Ctrl,
+  Alt): a plain comparable value, so a keymap can use it as a map key, and serialisable
+  (§5.1).
+- **Normalised as nvim normalises:** one key is one value however it is written.
+  `<C-i>` is `<Tab>`, `<C-j>` (and a raw `\n`) is `<NL>`, `<C-m>` is `<CR>`, `<C-[>` is
+  `<Esc>`, `<C-@>` is `<Nul>`, and the other modifiers stay (`<C-S-j>` is `<S-NL>`).
+  Ctrl letters ignore case (`<C-W>` is `<C-w>`). Shift folds into ASCII letters only, and
+  not under Ctrl (`<S-a>` is `A`, `<C-S-a>` keeps its Shift, `<S-é>` stays as written).
+- **Format is nvim's `keytrans()`:** modifiers in the order `M- C- S-`, Ctrl letters in
+  upper case, `<Space>`, `<lt>`, `<Bar>`, `<Bslash>`. The oracle checks this over every
+  modifier set on every kind of key (about 1,600 notations), and a fuzz target checks that
+  `Parse(Format(ks)) == ks`.
+- **Stricter than vim when parsing:** a `<...>` that looks like notation but names no key
+  (`<Ecs>`, `<b>`, `<leader>`, `<kHome>`) is an error, where vim would type it as text.
+  In a keymap or a case file, that is nearly always a typo. A `<` that starts no notation
+  (`a<b`, `<>`) is still text. A raw DEL byte and `<C-?>` are refused (an adapter gives
+  `<BS>`), and the `D-` / `T-` modifiers are not supported yet.
+- **nvim bugs found on the way (0.13.0):** `keytrans(keycode("\x00"))` hangs, and
+  `keytrans` writes a character whose UTF-8 holds a 0x80 byte (😀) with its internal
+  escape left in. The oracle steers around both.
+
 ## 14. Extensions
 
 **Agreed (2026-11-21):** the good ideas in nvim plugins (surround, jump labels, more text

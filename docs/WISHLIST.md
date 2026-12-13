@@ -32,7 +32,7 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 
 | ID | What | Step | Status |
 |---|---|---|---|
-| V-001 | `key`: keys and vim notation, parse and format, round-trip fuzzed | 1 | planned |
+| V-001 | `key`: keys and vim notation, parse and format, round-trip fuzzed. Built 2026-12-13: normalised as nvim does, `Format` equal to nvim's `keytrans()` (oracle, about 1,600 notations), strict on unknown `<...>` (DESIGN §13.1) | 1 | done |
 | V-002 | Motions: `h l w b e ge W B E gE 0 ^ _ $ \| f F t T ; , %` and ctrl+] | 1 | planned |
 | V-003 | Operators `d c y` with any motion, counts on both sides; `x X s S D C Y p P r R ~ J i a I A` | 2 | planned |
 | V-004 | Insert mode with the shell's keys (ctrl+w, ctrl+u, ctrl+h, ctrl+delete, ctrl+arrows) | 2 | planned |
@@ -104,3 +104,4 @@ Step = DESIGN §11. Status: `idea` · `planned` · `doing` · `done` · `dropped
 | Q-009 | Extension isolation: core cases with no extensions installed, a second run with all of them; each extension's own cases with only itself (DESIGN §14.4) | 4 | planned |
 | Q-010 | A fresh nvim for a case that tags itself so (`.` with nothing to repeat, the `.` register), which the shared nvim cannot reset (DESIGN §8.2) | — | idea |
 | Q-011 | Differential fuzz against nvim: random key strings over random texts through vid and nvim side by side; a disagreement is written out as a case file to judge (spec or bug) | 2 | idea |
+| Q-012 | Go's fuzzer on the Windows runner sometimes ends a timed run with `context deadline exceeded` (no failing input written; FuzzApply 2026-12-13, green on re-run). If it recurs, run fuzz targets by exec count (`-fuzztime Nx`) on Windows | — | idea |

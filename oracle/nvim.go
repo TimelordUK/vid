@@ -97,6 +97,20 @@ func (n *Nvim) Version() string {
 	return s
 }
 
+// KeyTrans gives nvim's keytrans(keycode(s)) for each notation: how nvim reads a key
+// sequence and writes it back, the reference for package key's Format.
+func (n *Nvim) KeyTrans(notations []string) ([]string, error) {
+	var out []string
+	err := n.v.ExecLua(`
+local out = {}
+for i, s in ipairs(...) do out[i] = vim.fn.keytrans(vim.keycode(s)) end
+return out`, &out, notations)
+	if err == nil && len(out) != len(notations) {
+		err = fmt.Errorf("oracle: keytrans gave %d answers for %d keys", len(out), len(notations))
+	}
+	return out, err
+}
+
 type luaResult struct {
 	Lines  []string   `msgpack:"lines"`
 	Cursor [2]int     `msgpack:"cursor"`

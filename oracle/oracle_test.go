@@ -17,18 +17,7 @@ var bless = flag.Bool("bless", false,
 // TestSpecAgainstNvim holds every case in testdata/cases to nvim. The case files
 // are the spec; this proves the spec says what nvim does.
 func TestSpecAgainstNvim(t *testing.T) {
-	nv, err := Start()
-	if errors.Is(err, ErrNoNvim) {
-		if os.Getenv("VID_REQUIRE_NVIM") != "" {
-			t.Fatal("nvim not on PATH and VID_REQUIRE_NVIM is set: CI must not skip the oracle")
-		}
-		t.Skip("nvim not on PATH: the oracle is skipped")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer nv.Close()
-	t.Logf("oracle: nvim %s", nv.Version())
+	nv := startNvim(t)
 
 	files, _ := filepath.Glob(filepath.Join("..", "testdata", "cases", "*.txt"))
 	if len(files) == 0 {
@@ -119,4 +108,23 @@ func blessCase(c *vidtest.Case, got *Result) bool {
 		}
 	}
 	return changed
+}
+
+// startNvim starts nvim for a test, closed when it ends; skips without nvim unless
+// VID_REQUIRE_NVIM is set.
+func startNvim(t *testing.T) *Nvim {
+	t.Helper()
+	nv, err := Start()
+	if errors.Is(err, ErrNoNvim) {
+		if os.Getenv("VID_REQUIRE_NVIM") != "" {
+			t.Fatal("nvim not on PATH and VID_REQUIRE_NVIM is set: CI must not skip the oracle")
+		}
+		t.Skip("nvim not on PATH: the oracle is skipped")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { nv.Close() })
+	t.Logf("oracle: nvim %s", nv.Version())
+	return nv
 }

@@ -31,7 +31,8 @@ try {
         # @('./pkg', 'FuzzName') per target, as they land (Q-003, V-001, C-001)
         $targets = @(
             @('./text', 'FuzzApply'),
-            @('./text', 'FuzzGraphemes')
+            @('./text', 'FuzzGraphemes'),
+            @('./key', 'FuzzParse')
         )
         foreach ($t in $targets) {
             go test $t[0] -run '^$' -fuzz "^$($t[1])$" -fuzztime "$($Fuzz)s"
