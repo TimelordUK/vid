@@ -409,7 +409,9 @@ fails the test with both results. Without nvim the oracle tests skip; CI install
 - **The owner's own config and plugins never matter**: the oracle always starts clean.
   `--clean` still loads nvim's bundled plugins, so the reference includes matchit's `%`
   (found 2026-12-13): with no filetype it pairs brackets plainly, quotes and
-  backslashes included.
+  backslashes included. **Agreed (2026-12-13):** vid keeps matchit's `%`, not the
+  built-in one with its quote and backslash rules; skipping strings and comments can come
+  from a syntax tree later (S-002).
 - **The oracle always runs uncached** (`go test -count=1`): it reads
   `testdata/cases` from outside its own module, where Go's test cache does not look.
 - **Extensions are checked against the plugin they come from** (§14.3): the case file names
